@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Saint Valentin 💘</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    transition: background-color 1s ease, background-image 1s ease;
+  }
+
+  body.page1 { background-image: url('bg1.jpg'); background-size:70%; background-position:center; background-color:#ffd6e0; }
+  body.page2 { background-image: url('bg2.jpg'); background-size:90%; background-position:center; background-color:#ffd6e0; }
+  body.page3 { background-color:#ffe0f0; }
+  body.page4 { background-color:#fff0f5; }
+
+  .box {
+    background: rgba(255,255,255,0.75);
+    padding:30px;
+    border-radius:16px;
+    position: relative;
+    z-index:2;
+    opacity:0;
+    transition: opacity 1s ease;
+  }
+
+  .visible { opacity:1; }
+
+  h1 { color:#d6336c; margin-bottom:20px; }
+
+  #buttons { display:flex; justify-content:center; gap:50px; margin-top:20px; }
+
+  button { padding:15px 35px; font-size:18px; border:none; border-radius:12px; cursor:pointer; }
+  #yes { background-color:#ff4d6d; color:white; }
+  #no { background-color:#adb5bd; position:relative; }
+
+  .heart {
+    position:fixed;
+    top:-20px;
+    font-size:24px;
+    animation:fall linear infinite;
+    z-index:5;
+  }
+
+  @keyframes fall { from { transform:translateY(0); } to { transform:translateY(110vh); } }
+
+  img { width:250px; border-radius:12px; margin-top:20px; display:block; margin-left:auto; margin-right:auto; }
+
+  .pop-heart {
+    position:absolute;
+    font-size:24px;
+    animation:pop 1s ease forwards;
+    color:red;
+  }
+
+  @keyframes pop {
+    0% { transform:scale(0); opacity:1; }
+    50% { transform:scale(1.5); opacity:1; }
+    100% { transform:scale(1); opacity:0; }
+  }
+</style>
+</head>
+
+<body class="page1">
+<div class="box" id="content">
+  <h1>Lala Najmaa 💕<br><br>Would you like to be my Valentine?</h1>
+  <div id="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">N3LI CHITAN 😏</button>
+  </div>
+</div>
+
+<!-- Son unique pour toute la séquence -->
+<audio id="valentineSound" src="valentine.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const valentineSound = document.getElementById("valentineSound");
+const content = document.getElementById("content");
+
+// Fonction pour afficher le box avec fondu
+function showBox() { content.classList.add("visible"); }
+
+// Bouton NO qui fuit
+noBtn.addEventListener("mouseenter", () => {
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Cœurs animés
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Pop hearts pour bouquet et photo finale
+function popHearts() {
+  for(let i=0;i<10;i++){
+    const ph = document.createElement("div");
+    ph.className = "pop-heart";
+    ph.style.left = Math.random()*80 + "%";
+    ph.style.top = Math.random()*80 + "%";
+    ph.innerText = "❤️";
+    document.body.appendChild(ph);
+    setTimeout(()=>ph.remove(),1000);
+  }
+}
+
+// Affiche le box initial
+showBox();
+
+// Clic YES
+yesBtn.addEventListener("click", () => {
+  valentineSound.currentTime = 0;
+  valentineSound.play(); // Joue le son unique
+
+  // === PAGE 2 ===
+  document.body.className = "page2";
+  content.classList.remove("visible");
+  setTimeout(() => {
+    content.innerHTML = `
+      <h1>
+        AWWWW 🐶💕<br><br>
+        Yiiiippieeeeeeeeeeeee<br>
+        Lalaaaaaaaa<br>
+        Mouaaaaaaaaaaaaah<br>
+        I love you <3
+      </h1>
+    `;
+    showBox();
+  }, 500);
+
+  const heartInterval = setInterval(createHeart, 300);
+
+  // === PAGE 3 (bouquet) ===
+  setTimeout(() => {
+    document.body.className = "page3";
+    content.classList.remove("visible");
+    setTimeout(() => {
+      content.innerHTML = `
+        <h1>Here's some flowers for you <3</h1>
+        <img src="bouquet.jpg" alt="Flowers">
+      `;
+      showBox();
+      popHearts();
+    },500);
+  },5500);
+
+  // === PAGE 4 (photo finale) ===
+  setTimeout(() => {
+    document.body.className = "page4";
+    content.classList.remove("visible");
+    setTimeout(() => {
+      content.innerHTML = `
+        <h1>I love you !</h1>
+        <img src="love.jpg" alt="Love">
+      `;
+      showBox();
+      popHearts();
+      clearInterval(heartInterval);
+    },500);
+  },11000);
+});
+</script>
+</body>
+</html>
